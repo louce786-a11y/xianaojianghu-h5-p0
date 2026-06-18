@@ -1,0 +1,206 @@
+{
+  "schema_version": "sprite_candidates_v1",
+  "viewport": {
+    "width": 750,
+    "height": 1334
+  },
+  "source_file": "assets/ui_layer.png",
+  "candidates": [
+    {
+      "id": "candidate_card_1",
+      "classification": "card",
+      "assigned_id": "gift_1",
+      "bbox": {
+        "x": 9,
+        "y": 866,
+        "w": 114,
+        "h": 173
+      },
+      "size": {
+        "width": 114,
+        "height": 173
+      },
+      "area": 19722,
+      "center": {
+        "x": 66,
+        "y": 952.5
+      },
+      "source_file": "assets/ui_layer.png"
+    },
+    {
+      "id": "candidate_card_2",
+      "classification": "card",
+      "assigned_id": "gift_2",
+      "bbox": {
+        "x": 132,
+        "y": 843,
+        "w": 135,
+        "h": 210
+      },
+      "size": {
+        "width": 135,
+        "height": 210
+      },
+      "area": 28350,
+      "center": {
+        "x": 199.5,
+        "y": 948
+      },
+      "source_file": "assets/ui_layer.png"
+    },
+    {
+      "id": "candidate_card_3",
+      "classification": "card",
+      "assigned_id": "gift_3",
+      "bbox": {
+        "x": 284,
+        "y": 817,
+        "w": 176,
+        "h": 257
+      },
+      "size": {
+        "width": 176,
+        "height": 257
+      },
+      "area": 45232,
+      "center": {
+        "x": 372,
+        "y": 945.5
+      },
+      "source_file": "assets/ui_layer.png"
+    },
+    {
+      "id": "candidate_card_4",
+      "classification": "card",
+      "assigned_id": "gift_4",
+      "bbox": {
+        "x": 476,
+        "y": 844,
+        "w": 137,
+        "h": 209
+      },
+      "size": {
+        "width": 137,
+        "height": 209
+      },
+      "area": 28633,
+      "center": {
+        "x": 544.5,
+        "y": 948.5
+      },
+      "source_file": "assets/ui_layer.png"
+    },
+    {
+      "id": "candidate_card_5",
+      "classification": "card",
+      "assigned_id": "gift_5",
+      "bbox": {
+        "x": 623,
+        "y": 867,
+        "w": 116,
+        "h": 172
+      },
+      "size": {
+        "width": 116,
+        "height": 172
+      },
+      "area": 19952,
+      "center": {
+        "x": 681,
+        "y": 953
+      },
+      "source_file": "assets/ui_layer.png"
+    },
+    {
+      "id": "candidate_rule_button",
+      "classification": "rule_button",
+      "assigned_id": "rule_button",
+      "bbox": {
+        "x": 617,
+        "y": 65,
+        "w": 100,
+        "h": 97
+      },
+      "size": {
+        "width": 100,
+        "height": 97
+      },
+      "area": 7049,
+      "center": {
+        "x": 666.714,
+        "y": 113.289
+      },
+      "source_file": "assets/ui_layer.png"
+    },
+    {
+      "id": "candidate_draw_button",
+      "classification": "draw_button",
+      "assigned_id": "draw_button",
+      "bbox": {
+        "x": 87,
+        "y": 1129,
+        "w": 551,
+        "h": 118
+      },
+      "size": {
+        "width": 551,
+        "height": 118
+      },
+      "area": 60673,
+      "center": {
+        "x": 362.146,
+        "y": 1187.559
+      },
+      "source_file": "assets/ui_layer.png"
+    }
+  ],
+  "right_relative_layout": {
+    "cards": [
+      {
+        "slot_id": "gift_1",
+        "bbox": {
+          "x": 9,
+          "y": 866,
+          "w": 114,
+          "h": 173
+        }
+      },
+      {
+        "slot_id": "gift_2",
+        "bbox": {
+          "x": 132,
+          "y": 843,
+          "w": 135,
+          "h": 210
+        }
+      },
+      {
+        "slot_id": "gift_3",
+        "bbox": {
+          "x": 284,
+          "y": 817,
+          "w": 176,
+          "h": 257
+        }
+      },
+      {
+        "slot_id": "gift_4",
+        "bbox": {
+          "x": 476,
+          "y": 844,
+          "w": 137,
+          "h": 209
+        }
+      },
+      {
+        "slot_id": "gift_5",
+        "bbox": {
+          "x": 623,
+          "y": 867,
+          "w": 116,
+          "h": 172
+        }
+      }
+    ]
+  }
+}

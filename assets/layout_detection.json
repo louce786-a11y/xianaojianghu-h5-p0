@@ -1,0 +1,81 @@
+{
+  "schema_version": "layout_detection_v1",
+  "viewport": {
+    "width": 750,
+    "height": 1334
+  },
+  "cards": [
+    {
+      "slot_id": "gift_1",
+      "bbox": {
+        "x": 0,
+        "y": 965,
+        "w": 20,
+        "h": 26
+      },
+      "source": "reference_components"
+    },
+    {
+      "slot_id": "gift_2",
+      "bbox": {
+        "x": 39,
+        "y": 898,
+        "w": 21,
+        "h": 20
+      },
+      "source": "reference_components"
+    },
+    {
+      "slot_id": "gift_3",
+      "bbox": {
+        "x": 39,
+        "y": 837,
+        "w": 45,
+        "h": 30
+      },
+      "source": "reference_components"
+    },
+    {
+      "slot_id": "gift_4",
+      "bbox": {
+        "x": 0,
+        "y": 55,
+        "w": 750,
+        "h": 1140
+      },
+      "source": "reference_components"
+    },
+    {
+      "slot_id": "gift_5",
+      "bbox": {
+        "x": 631,
+        "y": 1218,
+        "w": 23,
+        "h": 30
+      },
+      "source": "reference_components"
+    }
+  ],
+  "buttons": [
+    {
+      "id": "rule_button",
+      "bbox": {
+        "x": 588,
+        "y": 62,
+        "w": 38,
+        "h": 64
+      },
+      "source": "reference_components"
+    },
+    {
+      "id": "draw_button",
+      "bbox": {
+        "x": 101,
+        "y": 1192,
+        "w": 535,
+        "h": 123
+      },
+      "source": "reference_components"
+    }
+  ]
+}

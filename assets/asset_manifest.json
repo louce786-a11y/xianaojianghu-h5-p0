@@ -1,0 +1,62 @@
+{
+  "source_three_view": "source_three_view.png",
+  "approval": {
+    "full_visual_9x16": "approval/full_visual_9x16.png",
+    "fitted_composite_9x16": "approval/fitted_composite_9x16.png",
+    "review_16x9": "approval/review_16x9.png"
+  },
+  "assets": {
+    "background_layer": "assets/background_layer.png",
+    "ui_layer": "assets/ui_layer.png",
+    "reference_full": "assets/reference_full.png",
+    "layout_detection": "assets/layout_detection.json",
+    "sprite_candidates": "assets/sprite_candidates.json",
+    "ui_elements_manifest": "assets/ui_elements_manifest.json",
+    "ui_elements": {
+      "gift_1": "assets/ui_elements/gift_1.png",
+      "gift_2": "assets/ui_elements/gift_2.png",
+      "gift_3": "assets/ui_elements/gift_3.png",
+      "gift_4": "assets/ui_elements/gift_4.png",
+      "gift_5": "assets/ui_elements/gift_5.png",
+      "rule_button": "assets/ui_elements/rule_button.png",
+      "draw_button": "assets/ui_elements/draw_button.png"
+    }
+  },
+  "viewport": {
+    "width": 750,
+    "height": 1334
+  },
+  "crop": {
+    "panel_width": 526,
+    "panel_height": 934
+  },
+  "canvas_detection": {
+    "target_viewport": {
+      "width": 750,
+      "height": 1334
+    },
+    "panels": {
+      "left": {
+        "x": 29,
+        "y": 4,
+        "width": 526,
+        "height": 934,
+        "aspect_ratio": 0.563169164882227
+      },
+      "middle": {
+        "x": 586,
+        "y": 4,
+        "width": 526,
+        "height": 934,
+        "aspect_ratio": 0.563169164882227
+      },
+      "right": {
+        "x": 1123,
+        "y": 4,
+        "width": 526,
+        "height": 934,
+        "aspect_ratio": 0.563169164882227
+      }
+    }
+  }
+}

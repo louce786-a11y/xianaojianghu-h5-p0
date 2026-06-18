@@ -1,0 +1,185 @@
+{
+  "schema_version": "ui_elements_manifest_v1",
+  "viewport": {
+    "width": 750,
+    "height": 1334
+  },
+  "source_file": "assets/ui_layer.png",
+  "elements": [
+    {
+      "id": "gift_1",
+      "classification": "card",
+      "source_bbox": {
+        "x": 9,
+        "y": 866,
+        "w": 114,
+        "h": 173
+      },
+      "file": "assets/ui_elements/gift_1.png",
+      "size": {
+        "width": 114,
+        "height": 173
+      },
+      "stats": {
+        "width": 114,
+        "height": 173,
+        "visible_pixels": 18304,
+        "transparent_pixels": 1418,
+        "green_visible_pixels": 0,
+        "green_any_pixels": 0
+      }
+    },
+    {
+      "id": "gift_2",
+      "classification": "card",
+      "source_bbox": {
+        "x": 132,
+        "y": 843,
+        "w": 135,
+        "h": 210
+      },
+      "file": "assets/ui_elements/gift_2.png",
+      "size": {
+        "width": 135,
+        "height": 210
+      },
+      "stats": {
+        "width": 135,
+        "height": 210,
+        "visible_pixels": 26574,
+        "transparent_pixels": 1776,
+        "green_visible_pixels": 0,
+        "green_any_pixels": 0
+      }
+    },
+    {
+      "id": "gift_3",
+      "classification": "card",
+      "source_bbox": {
+        "x": 284,
+        "y": 817,
+        "w": 176,
+        "h": 257
+      },
+      "file": "assets/ui_elements/gift_3.png",
+      "size": {
+        "width": 176,
+        "height": 257
+      },
+      "stats": {
+        "width": 176,
+        "height": 257,
+        "visible_pixels": 43157,
+        "transparent_pixels": 2075,
+        "green_visible_pixels": 0,
+        "green_any_pixels": 0
+      }
+    },
+    {
+      "id": "gift_4",
+      "classification": "card",
+      "source_bbox": {
+        "x": 476,
+        "y": 844,
+        "w": 137,
+        "h": 209
+      },
+      "file": "assets/ui_elements/gift_4.png",
+      "size": {
+        "width": 137,
+        "height": 209
+      },
+      "stats": {
+        "width": 137,
+        "height": 209,
+        "visible_pixels": 26913,
+        "transparent_pixels": 1720,
+        "green_visible_pixels": 0,
+        "green_any_pixels": 0
+      }
+    },
+    {
+      "id": "gift_5",
+      "classification": "card",
+      "source_bbox": {
+        "x": 623,
+        "y": 867,
+        "w": 116,
+        "h": 172
+      },
+      "file": "assets/ui_elements/gift_5.png",
+      "size": {
+        "width": 116,
+        "height": 172
+      },
+      "stats": {
+        "width": 116,
+        "height": 172,
+        "visible_pixels": 18530,
+        "transparent_pixels": 1422,
+        "green_visible_pixels": 0,
+        "green_any_pixels": 0
+      }
+    },
+    {
+      "id": "rule_button",
+      "classification": "rule_button",
+      "source_bbox": {
+        "x": 617,
+        "y": 65,
+        "w": 100,
+        "h": 97
+      },
+      "file": "assets/ui_elements/rule_button.png",
+      "size": {
+        "width": 100,
+        "height": 97
+      },
+      "stats": {
+        "width": 100,
+        "height": 97,
+        "visible_pixels": 7049,
+        "transparent_pixels": 2651,
+        "green_visible_pixels": 0,
+        "green_any_pixels": 0
+      }
+    },
+    {
+      "id": "draw_button",
+      "classification": "draw_button",
+      "source_bbox": {
+        "x": 87,
+        "y": 1129,
+        "w": 551,
+        "h": 118
+      },
+      "file": "assets/ui_elements/draw_button.png",
+      "size": {
+        "width": 551,
+        "height": 118
+      },
+      "stats": {
+        "width": 551,
+        "height": 118,
+        "visible_pixels": 60673,
+        "transparent_pixels": 4345,
+        "green_visible_pixels": 0,
+        "green_any_pixels": 0
+      }
+    }
+  ],
+  "required_ids": [
+    "gift_1",
+    "gift_2",
+    "gift_3",
+    "gift_4",
+    "gift_5",
+    "rule_button",
+    "draw_button"
+  ],
+  "fitting": {
+    "reference_file": "assets/reference_full.png",
+    "background_file": "assets/background_layer.png",
+    "composite_preview_file": "approval/fitted_composite_9x16.png"
+  }
+}
