@@ -149,6 +149,56 @@
     cardNode.style.zIndex = String(numberValue(slot.z, 1));
     cardNode.style.transform = "none";
   }
+  function rollLane() {
+    return asRecord(asRecord(layoutGroup).roll_lane);
+  }
+  function catalogSpacing() {
+    return asRecord(asRecord(layoutGroup).card_catalog_spacing);
+  }
+  function laneMetrics() {
+    const lane = rollLane();
+    const viewport = cardStripViewport();
+    const cardW = numberValue(lane.card_w, 139);
+    const cardH = numberValue(lane.card_h, 217);
+    const gap = numberValue(catalogSpacing().gap_px, 7);
+    const step = numberValue(lane.step_px, cardW + gap);
+    return {
+      lane: lane,
+      viewport: viewport,
+      xBase: numberValue(lane.x_base, 14),
+      y: numberValue(lane.y, 38),
+      cardW: cardW,
+      cardH: cardH,
+      gap: gap,
+      step: Math.max(cardW + gap, step)
+    };
+  }
+  function applyLaneSlot(cardNode, laneIndex) {
+    const metrics = laneMetrics();
+    const viewport = metrics.viewport;
+    cardNode.style.left = percent(metrics.xBase + laneIndex * metrics.step, viewport.w || 750);
+    cardNode.style.top = percent(metrics.y, viewport.h || 299);
+    cardNode.style.width = percent(metrics.cardW, viewport.w || 750);
+    cardNode.style.height = percent(metrics.cardH, viewport.h || 299);
+    cardNode.style.zIndex = String(laneIndex === 2 ? 4 : 2);
+    cardNode.style.transform = "none";
+  }
+  function alignDefaultCardsToLane(zone, strip) {
+    const cardNodes = Array.prototype.slice.call(strip.querySelectorAll(".rolling-card"));
+    const ordered = cardNodes.slice().sort(function (left, right) {
+      return parseFloat(left.style.left || "0") - parseFloat(right.style.left || "0");
+    });
+    strip.classList.remove("is-track");
+    strip.style.transition = "";
+    strip.style.transform = "translate3d(0, 0, 0)";
+    zone.classList.add("is-aligning");
+    ordered.forEach(function (card, index) {
+      card.classList.remove("is-winning", "winning-reveal");
+      card.style.removeProperty("--track-x");
+      card.style.removeProperty("--winning-scale");
+      applyLaneSlot(card, index);
+    });
+  }
   function assetSrc(file) {
     const value = String(file || "");
     if (!value) return "";
@@ -272,9 +322,10 @@
       resetRollingCardStrip();
       return;
     }
-    zone.classList.add("is-aligning");
+    alignDefaultCardsToLane(zone, strip);
     window.setTimeout(function () {
       zone.classList.remove("is-aligning");
+      dispatchRuntimeEvent("flatten_complete", { request_id: pendingRequestId });
       startRollingTrack(zone, strip, message);
     }, rollConfig.draw_align_ms + rollConfig.draw_align_pause_ms);
   }
@@ -311,12 +362,19 @@
     const zoneWidth = zone.getBoundingClientRect().width || 360;
     const slots = asRecord(layoutGroup.slots);
     const viewport = asRecord(slots.card_strip_viewport);
-    const lane = asRecord(asRecord(layoutGroup).roll_lane);
+    const lane = rollLane();
     const scale = zoneWidth / numberValue(viewport.w, 750);
     const cardWidth = Math.max(68, Math.round(numberValue(lane.card_w, 139) * scale));
-    const step = Math.max(cardWidth + 7, Math.round(rollConfig.roll_step_px * scale));
+    const cardHeight = Math.max(96, Math.round(numberValue(lane.card_h, 217) * scale));
+    const targetY = Math.round(numberValue(lane.y, 38) * scale);
+    const gap = Math.max(4, Math.round(numberValue(catalogSpacing().gap_px, 7) * scale));
+    const step = Math.max(cardWidth + gap, Math.round(numberValue(lane.step_px, rollConfig.roll_step_px) * scale));
     const baseX = Math.round(numberValue(lane.x_base, 14) * scale);
-    const endX = -variant * step;
+    const laneCardWidth = numberValue(lane.card_w, 139);
+    const finalLeft = Math.round(
+      numberValue(lane.winning_card_final_x, numberValue(lane.center_anchor_x, numberValue(viewport.w, 750) / 2) - laneCardWidth / 2) * scale
+    );
+    const endX = finalLeft - (baseX + targetIndex * step);
     const rendered = [];
     for (let trackIndex = 0; trackIndex < totalCards; trackIndex += 1) {
       const catalogIndex = trackIndex === targetIndex ? winner.index : positiveModulo(trackIndex - targetIndex + winner.index, cardList.length);
@@ -331,6 +389,8 @@
     strip.innerHTML = rendered.join("");
     strip.classList.add("is-track");
     strip.style.setProperty("--track-card-width", cardWidth + "px");
+    strip.style.setProperty("--track-card-height", cardHeight + "px");
+    strip.style.setProperty("--track-card-top", targetY + "px");
     strip.style.transition = "none";
     strip.style.transform = "translate3d(0px, 0, 0)";
     zone.classList.add("is-rolling");
